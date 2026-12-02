@@ -5,8 +5,8 @@ import { CHARACTERS, TEACHERS, CHAT_TEACHERS, PICK_FRIENDS, LIVE_CHAT, chatPartn
 import * as L9 from "./lesson09.js?v=0.8.21";
 import { GUIDE } from "./guide.js?v=0.8.11";
 import { Player } from "./audio.js?v=0.8.11";
-import { Chat, placementNeedsMore } from "./rt.js?v=0.8.20";
-import { LiveChat } from "./rt-live.js?v=0.8.20";   // 0.8.13: 그레이스·대니얼과의 대화는 GPT-Live
+import { Chat, placementNeedsMore } from "./rt.js?v=0.8.22";
+import { LiveChat } from "./rt-live.js?v=0.8.22";   // 0.8.13: 그레이스·대니얼과의 대화는 GPT-Live
 import * as story from "./story.js?v=0.8.11";
 import * as push from "./push.js?v=0.8.11";
 import { LessonManager, loadLib as loadLessons, loadUpper, lessonShell, lessonImage, lessonBody, resumeId as lessonResume } from "./lesson.js?v=0.8.11";

@@ -403,7 +403,7 @@ export class Chat {
     if (this.practiceStreak < 3) return;
     this.practiceStreak = 0;
     this.send({ type: "conversation.item.create", item: { type: "message", role: "system", content: [{ type: "input_text",
-      text: "Note from the app: the learner has already practiced this sentence enough. In your next reply, do not correct and do not ask them to repeat. Say a few warm words about the effort, then ask one easy new question." }] } });
+      text: "Note from the app: the learner has already practiced this sentence enough. In your next reply, do not ask them to repeat it again. If their last try still had the mistake, do not say it was right: just say the right sentence once yourself. Then ask one easy new question." }] } });
     this.log("practice_limit", {});
   }
 
@@ -1595,7 +1595,7 @@ export const PRACTICE_ASK = /\b(can you say (that|it)|say (that|it) (once|again)
 const SCENE_INTRO = (title) => `The app is about to play a short scene from the textbook${title ? ` (${title})` : ""} in the characters' own voices. Say one short, natural sentence that leads into it and invites the learner to just listen. One sentence only, with no question.`;
 const QUIET_NOTE = "(App: nobody has spoken for a while. If you asked the learner something, ask it again in simpler words or offer two choices. If you were not waiting for them, go on with the next thing in this part.)";
 const CONTINUE_NOTE = "(App: go on with this part. Do the next thing in it with the learner; if everything in it is done, give one short reaction with no question.)";
-const WRAP_NOTE = "(App: this part has taken long enough. Wrap it up now: one short, warm reaction to what the learner just said, with no new question.)";
+const WRAP_NOTE = "(App: this part has taken long enough. Wrap it up now: one short, warm reaction to what the learner just said, with no new question. This ends only this part, not the class: no goodbye or Good work today, and do not repeat something you already said.)";
 
 // 0.9.12 앱이 넘기는 방식: 수업 계획 속 next_step 이야기(“Then call next_step.”, “What comes next …”)를 지운다
 // 0.8.7(11/20 16:49 실장님 수업): 빈칸 표현(“I’m really into ___.”)을 선생님 자기 이야기(“I’m really into cooking.”)로 따라 하게 했음 → 학습자 자신의 말로
